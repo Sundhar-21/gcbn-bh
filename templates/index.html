@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Hunger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">❤️ Zero Hunger</div>
+        <nav>
+            <div class="menu-toggle">☰</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="#">Donations</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="/logout" class="btn">Log Out</a></li>
+                {% else %}
+                    <li><a href="/login" class="btn secondary">Log In</a></li>
+                    <li><a href="/signup" class="btn">Get Started</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <span class="initiative">❤️ Zero Hunger Initiative</span>
+                <h1>End Hunger, Reduce Waste</h1>
+                <p>Connect with your community to share surplus food, support those in need, and create a sustainable future.</p>
+                <div class="hero-buttons">
+                    <a href="/signup" class="btn">Get Started</a>
+                    <a href="#" class="btn secondary">View Donations</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/600x400?text=Hands+with+Food" alt="Hands holding food items">
+            </div>
+        </section>
+
+        <section class="stats">
+            <h2 class="section-title">Our Impact</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span>👥</span>
+                    <h3>5,000+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat">
+                    <span>🍴</span>
+                    <h3>150,000+</h3>
+                    <p>Meals Saved</p>
+                </div>
+                <div class="stat">
+                    <span>🌍</span>
+                    <h3>50+</h3>
+                    <p>Cities Covered</p>
+                </div>
+                <div class="stat">
+                    <span>📈</span>
+                    <h3>80%</h3>
+                    <p>Food Waste Reduced</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="help">
+            <h2 class="section-title">How You Can Help</h2>
+            <p>Whether you're an individual, organization, or NGO, join our mission to end hunger.</p>
+            <div class="cards">
+                <div class="card">
+                    <h3>For Donors</h3>
+                    <p>Share surplus food and make a difference.</p>
+                    <a href="/signup" class="btn">Start Donating</a>
+                </div>
+                <div class="card">
+                    <h3>For NGOs</h3>
+                    <p>Coordinate food distribution efficiently.</p>
+                    <a href="/signup" class="btn">Join as NGO</a>
+                </div>
+                <div class="card">
+                    <h3>For Recipients</h3>
+                    <p>Find nutritious meals in your area.</p>
+                    <a href="/signup" class="btn">Find Food</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="call-to-action">
+            <h2 class="section-title">Ready to Make a Difference?</h2>
+            <p>Join thousands in creating a hunger-free world.</p>
+            <a href="/signup" class="btn cta-btn">Join Now</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="logo">❤️ Zero Hunger</div>
+                <p>Eliminating food waste and hunger, one meal at a time.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">View Donations</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Join Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li><a href="/signup">Become a Donor</a></li>
+                    <li><a href="/signup">NGO Partnership</a></li>
+                    <li><a href="/signup">Find Food</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><a href="mailto:contact@zerohunger.org">contact@zerohunger.org</a></li>
+                    <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+                    <li>Global Initiative</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
